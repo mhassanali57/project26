@@ -1,103 +1,122 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import React from "react";
+import Link from "next/link";
+
+const Page: React.FC = () => {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen flex flex-col">
+      {/* 🌐 Navbar */}
+      <nav className="bg-white shadow-md sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+          <h1 className="text-2xl font-bold text-purple-700">Hassan Novels</h1>
+          <ul className="flex gap-8 text-gray-700 font-medium">
+            <li><Link href="/">Home</Link></li>
+            <li><Link href="/shop">Novels</Link></li>
+            <li><Link href="/about">About</Link></li>
+            <li><Link href="/contact">Contact</Link></li>
+          </ul>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </nav>
+
+      {/* 🎉 Hero Section */}
+      <section
+        className="relative h-[500px] flex items-center justify-center text-white"
+        style={{
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=1600&q=80')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        <div className="bg-black/50 w-full h-full absolute"></div>
+        <div className="relative z-10 text-center px-6">
+          <h2 className="text-5xl font-extrabold drop-shadow-lg">
+            Dive Into the World of Novels ✨
+          </h2>
+          <p className="mt-4 text-lg text-gray-200 max-w-2xl mx-auto">
+            Explore romantic, thriller, and classic novels — stories that stay with you forever.
+          </p>
+          <Link
+            href="/shop"
+            className="mt-6 inline-block bg-purple-700 px-6 py-3 rounded-full text-white font-semibold hover:bg-purple-800 transition"
+          >
+            Explore Now
+          </Link>
+        </div>
+      </section>
+
+      {/* 🛍️ Featured Novels */}
+      <section className="flex-1 max-w-7xl mx-auto px-6 py-16">
+        <h3 className="text-3xl font-bold text-gray-800 text-center mb-10">
+          Popular Novels
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          {[
+            {
+              img: "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=800&q=80",
+              title: "Pride & Prejudice",
+              price: "$9.99",
+            },
+            {
+              img: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80",
+              title: "The Great Gatsby",
+              price: "$11.50",
+            },
+            {
+              img: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80",
+              title: "Wuthering Heights",
+              price: "$13.25",
+            },
+          ].map((novel) => (
+            <div
+              key={novel.title}
+              className="bg-white shadow-lg rounded-2xl overflow-hidden hover:shadow-xl transition group"
+            >
+              <img
+                src={novel.img}
+                alt={novel.title}
+                className="w-full h-64 object-cover group-hover:scale-105 transition"
+              />
+              <div className="p-6 text-center">
+                <h4 className="text-xl font-semibold text-gray-800">{novel.title}</h4>
+                <p className="text-gray-600 mt-2">{novel.price}</p>
+                <button className="mt-4 bg-purple-700 text-white px-4 py-2 rounded-lg hover:bg-purple-800 transition">
+                  Buy Now
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 📩 Footer */}
+      <footer className="bg-gray-900 text-gray-300 py-8 mt-10">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between">
+          <div>
+            <h5 className="text-lg font-bold text-white">Hassan Novels</h5>
+            <p className="mt-2">Your online novel store since 2025</p>
+          </div>
+          <div>
+            <h5 className="text-lg font-bold text-white">Quick Links</h5>
+            <ul className="mt-2 space-y-2">
+              <li><Link href="/">Home</Link></li>
+              <li><Link href="/shop">Novels</Link></li>
+              <li><Link href="/about">About</Link></li>
+              <li><Link href="/contact">Contact</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h5 className="text-lg font-bold text-white">Follow Us</h5>
+            <p className="mt-2">Facebook | Twitter | Instagram</p>
+          </div>
+        </div>
+        <p className="text-center text-gray-500 mt-6">
+          © 2025 Hassan Novels. All Rights Reserved.
+        </p>
       </footer>
     </div>
   );
-}
+};
+
+export default Page;
